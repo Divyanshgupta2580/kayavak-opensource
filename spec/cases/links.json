@@ -1,0 +1,17 @@
+{
+  "name": "links are found with their line numbers",
+  "status": "pass",
+  "input": "intro\nsee [the guide](docs/guide.md) and [site](https://kayavak.com)\n",
+  "links": [
+    {
+      "line": 2,
+      "text": "the guide",
+      "target": "docs/guide.md"
+    },
+    {
+      "line": 2,
+      "text": "site",
+      "target": "https://kayavak.com"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "a heading that skips a level is reported",
+  "status": "pass",
+  "input": "# A\n### C\n## B\n",
+  "skips": [
+    {
+      "line": 2,
+      "level": 3,
+      "title": "C"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "a # line inside a fenced code block is not a heading",
+  "status": "open",
+  "input": "# Title\n```python\n# a comment\nx = 1\n```\n",
+  "stats": {
+    "lines": 5,
+    "words": 1,
+    "headings": 1
+  },
+  "headings": [
+    {
+      "line": 1,
+      "level": 1,
+      "title": "Title"
+    }
+  ],
+  "issue": "Lines inside fenced code blocks are counted as headings and words"
+}

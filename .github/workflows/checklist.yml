@@ -35,13 +35,13 @@ jobs:
             const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number });
             const commits = await github.paginate(github.rest.pulls.listCommits, { owner, repo, pull_number: pr.number });
             const changed = files.map((f) => f.filename);
-            const code = changed.some((f) => f.startsWith("src/"));
+            const code = changed.some((f) => /^[a-z]+\/src\//.test(f));
             const size = files.reduce((n, f) => n + f.additions + f.deletions, 0);
             const unsigned = commits.filter((c) => !/^Signed-off-by: .+ <.+>$/m.test(c.commit.message));
             const long = commits.filter((c) => c.commit.message.split("\n")[0].length > 72);
             const checks = [
               [/(fix(es|ed)?|close[sd]?|resolve[sd]?) #\d+/i.test(pr.body || ""), "Linked to an issue (`Fixes #N` in the description)", "Add `Fixes #N` so the issue closes when this is merged."],
-              [!code || changed.some((f) => f.startsWith("tests/")), "Tests changed along with the code", "Add a test that fails without your change."],
+              [!code || changed.some((f) => /^[a-z]+\/tests?\//.test(f) || f.startsWith("spec/cases/")), "Tests or conformance cases changed along with the code", "Add a test (or a case in spec/cases) that fails without your change."],
               [!code || changed.includes("CHANGES.md"), "CHANGES.md updated", "Add a line under \"Unreleased\" in CHANGES.md."],
               [unsigned.length === 0, "Every commit signed off", "Unsigned: " + unsigned.map((c) => c.sha.slice(0, 7)).join(", ") + ". Run `git rebase --signoff upstream/main` and push with `--force-with-lease`."],
               [long.length === 0, "Commit subjects of 72 characters or fewer", "Shorten: " + long.map((c) => c.sha.slice(0, 7)).join(", ") + "."],

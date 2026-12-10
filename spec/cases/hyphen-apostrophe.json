@@ -1,0 +1,10 @@
+{
+  "name": "hyphens and apostrophes stay inside one word",
+  "status": "pass",
+  "input": "well-known isn't it\n",
+  "stats": {
+    "lines": 1,
+    "words": 3,
+    "headings": 0
+  }
+}

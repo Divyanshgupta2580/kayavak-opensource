@@ -1,0 +1,7 @@
+{
+  "name": "a link inside inline code is not a link",
+  "status": "open",
+  "input": "Write `[text](url)` to make a link.\n",
+  "links": [],
+  "issue": "Links inside inline code are reported"
+}

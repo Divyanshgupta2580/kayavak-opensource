@@ -19,6 +19,7 @@ well-run project would have, kept short.
 git clone https://github.com/YOUR-NAME/kayavak-opensource.git
 cd kayavak-opensource
 git remote add upstream https://github.com/k3nme-labs/kayavak-opensource.git
+cd python
 python -m venv .venv && . .venv/bin/activate
 pip install -e . pytest ruff
 pytest && ruff check . && ruff format --check .
@@ -28,6 +29,11 @@ pytest && ruff check . && ruff format --check .
 
 - One branch per change, started from the latest `upstream/main`.
 - Add or change a **test** with every code change: a test that fails before your change and passes after it.
+- **Behaviour lives in the specification.** If your change alters what kaya reports, change or add a conformance case
+  in `spec/cases/` in the same pull request (and flip an `"open"` case to `"pass"` when you fix it). Every
+  implementation runs those cases.
+- **Larger changes** (a new command, a change to the specification for every language, a change to how the project is
+  run) start with an RFC: see [rfcs/](rfcs/).
 - Add a line to **CHANGES.md** under "Unreleased" for anything a user would notice.
 - **Sign off** every commit (`git commit -s`): it adds `Signed-off-by: Your Name <you@example.com>`, your statement
   under the [Developer Certificate of Origin](https://developercertificate.org/) that you may contribute the change.

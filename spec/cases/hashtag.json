@@ -1,0 +1,12 @@
+{
+  "name": "a # without a space after it is not a heading",
+  "status": "open",
+  "input": "#hashtag at the start of a line\n",
+  "stats": {
+    "lines": 1,
+    "words": 6,
+    "headings": 0
+  },
+  "headings": [],
+  "issue": "#hashtag is treated as a heading"
+}

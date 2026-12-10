@@ -1,0 +1,19 @@
+{
+  "name": "counting a simple document",
+  "status": "pass",
+  "input": "# Title\n\nTwo words.\n",
+  "stats": {
+    "lines": 3,
+    "words": 3,
+    "headings": 1
+  },
+  "headings": [
+    {
+      "line": 1,
+      "level": 1,
+      "title": "Title"
+    }
+  ],
+  "skips": [],
+  "links": []
+}
