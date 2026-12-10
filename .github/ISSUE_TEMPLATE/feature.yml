@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest something kaya could do
+labels: ["enhancement", "needs triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and why is it hard today? Describe the problem before any solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The smallest change that would help
+  - type: dropdown
+    id: pr
+    attributes:
+      label: Would you like to send the pull request?
+      options: ["Yes, if the design is agreed", "No, just suggesting"]

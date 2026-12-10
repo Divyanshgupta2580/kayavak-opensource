@@ -1,0 +1,33 @@
+name: Bug report
+description: kaya does something wrong
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. Please search open and closed issues first; a duplicate wastes everyone's time.
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest Markdown file and the exact command that show the problem.
+      placeholder: |
+        A file `t.md` containing:
+        ...
+        Then: kaya stats t.md
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened instead
+      description: Paste the exact output.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: kaya, Python and operating system.
+      placeholder: kaya 0.1.0, Python 3.13, Ubuntu 24.04
+    validations:
+      required: true
