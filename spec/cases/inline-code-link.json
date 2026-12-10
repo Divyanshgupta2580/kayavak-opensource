@@ -3,5 +3,5 @@
   "status": "open",
   "input": "Write `[text](url)` to make a link.\n",
   "links": [],
-  "issue": "Links inside inline code are reported"
+  "issue": "#3: Links inside inline code are reported"
 }
